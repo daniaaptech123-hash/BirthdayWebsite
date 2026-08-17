@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Cardify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style_fixed.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- General Reset & True Dark Theme --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #111111; /* Dark theme matching screenshots */
+            color: #fff;
+            overflow-x: hidden;
+            padding-top: 140px; /* Spacing for the capsule floating navbar */
+        }
+
+        /* --- Exact Screenshot Replica Navbar --- */
+        .navbar-container {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            padding: 0 5%;
+            z-index: 1000;
+        }
+
+        .custom-navbar {
+            background-color: #0b0b0c;
+            border: 1px solid rgba(197, 56, 133, 0.2); /* Soft brand color glow */
+            border-radius: 50px; /* Exact capsule look from Screenshot (114) */
+            padding: 12px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-logo-box {
+            background: #e25c99;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            margin-bottom: 0;
+            align-items: center;
+        }
+
+        .nav-menu li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-menu li a:hover {
+            color: #e25c99;
+        }
+
+        /* Dropdown Styling */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background-color: #0b0b0c;
+            border: 1px solid rgba(197, 56, 133, 0.2);
+            top: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 0;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li {
+            width: 180px;
+        }
+
+        .dropdown-menu li a {
+            padding: 8px 20px;
+            display: block;
+            color: #fff !important;
+            font-size: 13px;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #e25c99;
+            color: #fff !important;
+        }
+
+        .nav-btn {
+            background: #e25c99;
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            opacity: 0.9;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* --- Main Layout --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        /* --- Left Side: Interactive Envelope Form --- */
+        .form-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .section-subtitle {
+            color: #e25c99;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 35px;
+            font-weight: 600;
+        }
+
+        /* Envelope UI Container */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            height: 350px;
+            background-color: #1a1a1a;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+            border-radius: 0 0 15px 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Envelope Top Flap */
+        .envelope-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 220px solid transparent;
+            border-right: 220px solid transparent;
+            border-top: 170px solid #e25c99;
+            transform-origin: top;
+            transition: transform 0.4s ease-in-out, z-index 0.2s ease-in-out;
+            z-index: 5;
+        }
+
+        /* Inner Letter/Form Card */
+        .letter-card {
+            position: absolute;
+            bottom: 15px;
+            width: 92%;
+            height: 115%;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 -5px 25px rgba(0,0,0,0.5);
+            transition: transform 0.4s ease-in-out, z-index 0.4s;
+            z-index: 2;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            opacity: 0.1;
+            transform: translateY(30px) scale(0.95);
+            pointer-events: none;
+        }
+
+        .letter-card h3 {
+            color: #e25c99;
+            font-weight: 600;
+            text-align: center;
+            font-size: 1.4rem;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: #fdfdfd;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus, .input-group textarea:focus {
+            border-color: #e25c99;
+            box-shadow: 0 0 8px rgba(226, 92, 153, 0.2);
+        }
+
+        .input-group textarea {
+            resize: none;
+            height: 85px;
+        }
+
+        .send-btn {
+            background: #e25c99;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .send-btn:hover {
+            background: #c53885;
+            box-shadow: 0 5px 15px rgba(226, 92, 153, 0.4);
+        }
+
+        /* Open Envelope on Hover Mechanics */
+        .envelope-wrapper:hover::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper:hover .letter-card {
+            transform: translateY(-150px) scale(1);
+            z-index: 10;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .hover-instruction {
+            color: #e25c99;
+            font-weight: 500;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 6;
+            transition: 0.3s;
+        }
+
+        .envelope-wrapper:hover .hover-instruction {
+            opacity: 0;
+        }
+
+        /* --- Right Side: Sleek Map & Dark Info Cards --- */
+        .map-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 320px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(1) invert(0.92) contrast(1.1);
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .info-card {
+            background: #141414;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(226, 92, 153, 0.4);
+            box-shadow: 0 10px 20px rgba(226, 92, 153, 0.05);
+        }
+
+        .info-card i {
+            font-size: 1.3rem;
+            color: #fff;
+            background: #e25c99;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(226, 92, 153, 0.3);
+        }
+
+        .info-card div h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+
+        .info-card div p {
+            font-size: 12px;
+            color: #a3a3a3;
+        }
+
+        /* --- Exact Screenshot Replica Footer --- */
+        footer {
+            background-color: #0c0c0d;
+            border-top: 2px solid #e25c99; /* Pink divider line like in Screenshot (115) */
+            padding: 70px 0 30px 0;
+            margin-top: 100px;
+        }
+
+        footer h5 {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        footer p {
+            color: #b3b3b3;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* Styled Circle Social Icons */
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            color: #fff;
+            font-size: 14px;
+            background: #222224;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            background: #e25c99;
+        }
+
+        footer ul li {
+            margin-bottom: 12px;
+        }
+
+        footer ul li a {
+            color: #b3b3b3;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        footer ul li a:hover {
+            color: #e25c99;
+        }
+
+        /* Capsule Newsletter Input */
+        .newsletter-form {
+            display: flex;
+            background: #1c1c1e;
+            border-radius: 30px;
+            overflow: hidden;
+            padding: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .newsletter-form input {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 13px;
+            padding: 10px 20px;
+            flex: 1;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            background: #e25c99;
+            color: #fff;
+            border: none;
+            padding: 0 24px;
+            font-weight: 600;
+            font-size: 13px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: #c53885;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 60px;
+            padding-top: 25px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* --- Responsive Viewports --- */
+        @media (max-width: 968px) {
+            .navbar-container {
+                padding: 0 20px;
+                top: 10px;
+            }
+            .custom-navbar {
+                padding: 10px 20px;
+            }
+            .main-container {
+                grid-template-columns: 1fr;
+                margin-top: 20px;
+                gap: 70px;
+            }
+            .envelope-wrapper::before {
+                border-left: 200px solid transparent;
+                border-right: 200px solid transparent;
+            }
+            .menu-btn {
+                display: block;
+            }
+            .nav-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar-container">
+    <nav class="custom-navbar">
+        <div class="nav-logo-box" onclick="window.location.href='index.html'" style="cursor:pointer;">💌</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li class="dropdown">
+                <a href="#">Categories ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="birthday.html">Birthday Cards</a></li>
+                    <li><a href="anniversary.html">Anniversary Cards</a></li>
+                    <li><a href="wedding.html">Wedding Cards</a></li>
+                    <li><a href="friendship.html">Friendship Cards</a></li>
+                    <li><a href="eid.html">Eid Cards</a></li>
+                    <li><a href="special.html">Special Cards</a></li>
+                </ul>
+            </li>
+            <li><a href="moodfinder.html">Mood Finder</a></li>
+            <li><a href="contactus.html">Contact</a></li>
+        </ul>
+        <div class="nav-btn-container" id="navBtnContainer">
+            <button class="nav-btn" onclick="window.location.href='auth.html'"><i class="fa-solid fa-user"></i> Login</button>
+        </div>
+        <div class="menu-btn" id="menuBtn">☰</div>
+    </nav>
+</div>
+
+    <main class="main-container">
+        
+        <section class="form-section">
+            <h4 class="section-subtitle">Welcome to Cardify</h4>
+            <h2 class="section-title">Get In Touch</h2>
+            
+            <div class="envelope-wrapper">
+                <form class="letter-card" id="contactForm" onsubmit="handleSubmit(event)">
+                    <h3>Contact Us</h3>
+                    <div class="input-group">
+                        <input type="text" id="userName" placeholder="Your Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="userEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="userMessage" placeholder="Write your message..." required></textarea>
+                    </div>
+                    <button type="submit" class="send-btn">Send Invitation <i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+
+                <div class="hover-instruction">
+                    Hover to Open Invitation <i class="fa-regular fa-envelope"></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="map-section">
+            <div class="map-container">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Shahrah-e-Faisal,%20Karachi&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <div class="info-cards">
+                <div class="info-card">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Our Location</h4>
+                        <p>Shahrah-e-Faisal, Karachi</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Call Us</h4>
+                        <p>+92 300 1234567</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h4>Email Us</h4>
+                        <p>support@cardify.com</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h4>Open Hours</h4>
+                        <p>Open 24/7 Online</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 style="color: #e25c99;">💌 CARDIFY</h5>
+                    <p>Hum banate hain aapke khwabon ko haqeeqat. Delivery pure Pakistan me majood hai customized pricing aur styles ke sath.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contactus.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="birthday.html">Birthday Cards</a></li>
+                        <li><a href="wedding.html">Wedding Cards</a></li>
+                        <li><a href="eid.html">Eid Cards</a></li>
+                        <li><a href="special.html">Special Cards</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Newsletter</h5>
+                    <p>Subh se pehle deals aur discounts ki updates pane ke liye subscribe karein.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your Email" required>
+                        <button type="button">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0">© 2026 Cardify E-Project. All Rights Reserved. Designed with ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('userName').value;
+            if(name) {
+                alert(`Thank you, ${name}! Your message has been wrapped and sent!`);
+                document.getElementById('contactForm').reset();
+            }
+        }
+    </script>
+</body>
+</html>

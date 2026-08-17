@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digital Cards - Cardify</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style_fixed.css">
+<!-- FontAwesome Icons for Cart and Social Media -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="custom-navbar">
+    <div class="nav-logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+        💌
+    </div>
+    <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li class="dropdown">
+            <a href="#">Categories ▼</a>
+            <ul class="dropdown-menu">
+                <li><a href="birthday.html">Birthday Cards</a></li>
+                <li><a href="anniversary.html">Anniversary Cards</a></li>
+                <li><a href="wedding.html">Wedding Cards</a></li>
+                <li><a href="friendship.html">Friendship Cards</a></li>
+                <li><a href="eid.html">Eid Cards</a></li>
+                <li><a href="special.html">Special Cards</a></li>
+            </ul>
+        </li>
+        <li><a href="moodfinder.html">Mood Finder</a></li>
+        <li><a href="contactus.html">Contact</a></li>
+    </ul>
+    <div class="nav-btn-container" id="navBtnContainer">
+        <button class="nav-btn" onclick="window.location.href='auth.html'"><i class="fa-solid fa-user"></i> Login</button>
+    </div>
+    <div class="menu-btn" id="menuBtn">
+        ☰
+    </div>
+</nav>
+<section class="hero-builder">
+
+    <div class="hero-left">
+
+        <span class="hero-tag">💌 Create Your Card Instantly</span>
+
+        <h1>
+            Design Beautiful
+            <span>Digital Cards</span>
+        </h1>
+
+        <p>
+            Apna occasion select karein, naam likhein aur live preview dekhein.
+        </p>
+
+        <div class="builder-form">
+
+            <input
+                type="text"
+                id="userName"
+                placeholder="Enter Recipient Name"
+            >
+
+            <select id="occasion">
+                <option value="birthday">🎂 Birthday</option>
+                <option value="wedding">💍 Wedding</option>
+                <option value="anniversary">❤️ Anniversary</option>
+                <option value="eid">🌙 Eid</option>
+                <option value="friendship">🤝 Friendship</option>
+            </select>
+
+            <textarea
+                id="message"
+                placeholder="Write your message..."
+            >Best Wishes!</textarea>
+
+            <a href="#featured-section" class="hero-btn">
+                Explore Cards
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <div class="preview-card" id="previewCard">
+
+            <h2 id="previewTitle">
+                Happy Birthday 🎂
+            </h2>
+
+            <h3 id="previewName">
+                Ali
+            </h3>
+
+            <p id="previewMessage">
+                Best Wishes!
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+  <!-- CATEGORIES -->
+  <div class="container my-5">
+    <h2 class="section-title">Choose Occasion</h2>
+    <p class="section-subtitle">Find the perfect design curated specifically for your unforgettable moments</p>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="category-card" id="birthday.html"><span>🎂</span><h5>Birthday</h5></div></div>
+      <div class="col-md-4"><div class="category-card" id="anniversary.html"><span>❤️</span><h5>Anniversary</h5></div></div>
+      <div class="col-md-4"><div class="category-card" id="wedding.html"><span>💍</span><h5>Wedding</h5></div></div>
+      <div class="col-md-4"><div class="category-card" id="friendship.html"><span>🤝</span><h5>Friendship</h5></div></div>
+      <div class="col-md-4"><div class="category-card" id="eid.html"><span>🌙</span><h5>Eid</h5></div></div>
+      <div class="col-md-4"><div class="category-card" id="special.html"><span>🎉</span><h5>Special</h5></div></div>
+    </div>
+  </div>
+<!--cards-->
+<div class="floating-cart" data-bs-toggle="modal" data-bs-target="#cartModal">
+  <i class="fa-solid fa-basket-shopping"></i>
+  <span class="cart-count" id="cartCount">0</span>
+</div>
+
+<div class="container my-5" id="featured-section">
+  <h2 class="section-title">FEATURED CARDS</h2>
+  <p class="section-subtitle">Pick a beautiful hand-crafted design card below</p>
+  
+  
+
+  <div class="row g-4" id="productsRow">
+    <div class="col-lg-4 col-md-6 product-item" data-aos="zoom-in">
+      <div class="card" data-title="Birthday Card" data-price="500" data-img="images/b1.jpg">
+        <img src="images/b1.jpg" class="card-img-top" alt="Birthday Card">
+        <div class="card-body">
+          <h5 class="card-title">Birthday Card</h5>
+          <p class="card-price">RS. 500</p>
+          <button class="buy-btn" onclick="directAddToCart(this)">ADD TO CART</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 product-item" data-aos="zoom-in">
+      <div class="card" data-title="Anniversary Card" data-price="600" data-img="images/a1.webp">
+        <img src="images/a1.webp" class="card-img-top" alt="Anniversary Card">
+        <div class="card-body">
+          <h5 class="card-title">Anniversary Card</h5>
+          <p class="card-price">RS. 600</p>
+          <button class="buy-btn" onclick="directAddToCart(this)">ADD TO CART</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 col-md-6 product-item" data-aos="zoom-in">
+      <div class="card" data-title="Wedding Card" data-price="700" data-img="images/wed.jpg">
+        <img src="images/wed.jpg" class="card-img-top" alt="Wedding Card">
+        <div class="card-body">
+          <h5 class="card-title">Wedding Card</h5>
+          <p class="card-price">RS. 700</p>
+          <button class="buy-btn" onclick="directAddToCart(this)">ADD TO CART</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="cartModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" style="color: #c53885;"><i class="fa-solid fa-cart-shopping"></i> Shopping Cart Setup</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="step-indicator">
+          <span class="step-dot active" id="dot1">1. Cart Items</span>
+          <span class="step-dot" id="dot2">2. Shipping Info</span>
+          <span class="step-dot" id="dot3">3. Payment Option</span>
+        </div>
+
+        <div id="checkoutStep1">
+          <div id="cartItemsContainer"></div>
+          <hr>
+          <div class="d-flex justify-content-between mb-3">
+            <h5>Total Amount:</h5>
+            <h5 style="color: #c53885;" id="cartTotalDisplay">RS. 0</h5>
+          </div>
+          <button class="buy-btn w-100 py-2 mt-2" onclick="goToStep(2)">Proceed to Shipping Details</button>
+        </div>
+
+        <div id="checkoutStep2" style="display: none;">
+          <h5 class="mb-3" style="color: #c53885;">Shipping Address Form</h5>
+          <form id="shippingForm" onsubmit="event.preventDefault(); goToStep(3);">
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="uName" required placeholder="Enter full name">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="uEmail" required placeholder="name@example.com">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Contact Number</label>
+              <input type="tel" class="form-control" id="uContact" required placeholder="e.g. 03XXXXXXXXX">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Delivery Address</label>
+              <textarea class="form-control" id="uAddress" rows="2" required placeholder="Complete address"></textarea>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-secondary w-50" onclick="goToStep(1)">Back</button>
+              <button type="submit" class="buy-btn w-50">Next: Payment Details</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="checkoutStep3" style="display: none;">
+          <h5 class="mb-3" style="color: #c53885;">Choose Payment Option</h5>
+          <form id="paymentForm" onsubmit="event.preventDefault(); confirmFinalOrder();">
+            
+            <label class="payment-option w-100">
+              <input type="radio" name="paymentType" value="Cash on Delivery" checked>
+              <div>
+                <strong class="d-block"><i class="fa-solid fa-hand-holding-dollar"></i> Cash On Delivery (COD)</strong>
+                <small class="text-muted">Pay with cash when the card is delivered.</small>
+              </div>
+            </label>
+
+            <label class="payment-option w-100">
+              <input type="radio" name="paymentType" value="EasyPaisa">
+              <div>
+                <strong class="d-block"><i class="fa-solid fa-mobile-screen"></i> EasyPaisa Wallet</strong>
+                <small class="text-muted">Transfer instantly using your mobile account.</small>
+              </div>
+            </label>
+
+            <label class="payment-option w-100">
+              <input type="radio" name="paymentType" value="JazzCash">
+              <div>
+                <strong class="d-block"><i class="fa-solid fa-money-bill-wave"></i> JazzCash Account</strong>
+                <small class="text-muted">Pay securely from your registered active app.</small>
+              </div>
+            </label>
+
+            <label class="payment-option w-100">
+              <input type="radio" name="paymentType" value="Credit Card">
+              <div>
+                <strong class="d-block"><i class="fa-solid fa-credit-card"></i> Credit / Debit Card</strong>
+                <small class="text-muted">Supports Visa, MasterCard, and UnionPay.</small>
+              </div>
+            </label>
+
+            <div class="d-flex gap-2 mt-4">
+              <button type="button" class="btn btn-secondary w-50" onclick="goToStep(2)">Back</button>
+              <button type="submit" class="buy-btn w-50">Confirm & Place Order</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="confirmModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center p-4">
+      <h3 style="color:#c53885;"><i class="fa-solid fa-circle-check"></i> Order Confirmed!</h3>
+      <p id="successMessage">Thank you for purchasing our digital card system.</p>
+      <button class="btn btn-secondary mt-2 w-100" data-bs-dismiss="modal" style="height:45px; border-radius:30px;">Excellent, OK</button>
+    </div>
+  </div>
+</div>
+  <!-- E-COMMERCE BADGES FEATURES SECTION -->
+  <div class="features-section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="feature-box">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h5>Free Shipping</h5>
+            <p class="text-muted mb-0">Get safe delivery across Pakistan entirely free.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-box">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <h5>Custom Design</h5>
+            <p class="text-muted mb-0">Add personal messages & unique themes effortlessly.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-box">
+            <i class="fa-solid fa-headset"></i>
+            <h5>24/7 Premium Support</h5>
+            <p class="text-muted mb-0">Our support team is active round the clock for queries.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <!-- TESTIMONIALS SECTION -->
+  <div class="container my-5">
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-subtitle">Real verified feedback ratings straight from our online buyers portfolio</p>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p>"Cardify se birthday card order kiya tha, quality bohot hi kamaal ki thi aur support team bhi bohot cooperative hai!"</p>
+          <h6 class="mb-0 font-weight-bold" style="color: #c53885;">- Ayesha Khan</h6>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p>"Wedding prints layout updates standard templates se bilkul unique hain. On-time delivery service is super fast."</p>
+          <h6 class="mb-0 font-weight-bold" style="color: #c53885;">- Zain Ahmed</h6>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+          <p>"Customization tools processes fast responsive hain, overall shopping basket setup completely clean smooth laga!"</p>
+          <h6 class="mb-0 font-weight-bold" style="color: #c53885;">- Fatima Raza</h6>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Card</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img id="modalImg" src="" style="width:100%; border-radius:10px; margin-bottom:15px; height: 300px; object-fit: cover;">
+          <h5 id="modalPrice"></h5>
+          <button class="buy-btn mt-3" onclick="addToCartFromModal()">
+            <i class="fa-solid fa-cart-plus"></i> Add To Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADVERTISEMENT SECTION -->
+  <section class="ad-section">
+    <div class="ad-container">
+      <div class="ad-text">
+        <h1>Make Every Moment Special 💖</h1>
+        <p>Birthday, Wedding, Eid, Anniversary aur Friendship ke liye stunning digital cards banayein — stylish, modern & unforgettable.</p>
+      </div>
+      <div class="ad-slider">
+        <img src="images/bir.webp" class="slide active">
+        <img src="images/anni.jpg" class="slide">
+        <img src="images/sp.jpg" class="slide">
+        <img src="images/e5.jpg" class="slide">
+        <img src="images/fd3.jpg" class="slide">
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MODERN MATCHING FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5 style="color: #c53885;">💌 CARDIFY</h5>
+          <p>Hum banate hain aapke khwabon ko haqeeqat. Delivery pure Pakistan me majood hai customized pricing aur styles ke sath.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Categories</h5>
+          <ul class="list-unstyled">
+            <li><a href="birthday.html">Birthday Cards</a></li>
+            <li><a href="wedding.html">Wedding Cards</a></li>
+            <li><a href="eid.html">Eid Cards</a></li>
+            <li><a href="special.html">Special Cards</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Newsletter</h5>
+          <p>Subh se pehle deals aur discounts ki updates pane ke liye subscribe karein.</p>
+          <div class="input-group newsletter-form">
+            <input type="email" class="form-control" placeholder="Your Email" required>
+            <button type="button">Join</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="mb-0">&copy; 2026 Cardify E-Project. All Rights Reserved. Designed with ❤️</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="main.js"></script>
+  <script>
+    AOS.init({duration:1000, once:true});
+
+    // Advertisement Slider
+    let slides = document.querySelectorAll(".slide");
+    let index = 0;
+    setInterval(() => {
+      if(slides.length > 0) {
+        slides[index].classList.remove("active");
+        index = (index + 1) % slides.length;
+        slides[index].classList.add("active");
+      }
+    }, 2500);
+
+    // Hero Customizer Preview
+    const nameInput = document.getElementById("userName");
+    const occasion = document.getElementById("occasion");
+    const message = document.getElementById("message");
+
+    const previewName = document.getElementById("previewName");
+    const previewTitle = document.getElementById("previewTitle");
+    const previewMessage = document.getElementById("previewMessage");
+    const previewCard = document.getElementById("previewCard");
+
+    nameInput.addEventListener("input", () => {
+        previewName.textContent = nameInput.value || "Ali";
+    });
+
+    message.addEventListener("input", () => {
+        previewMessage.textContent = message.value || "Best Wishes!";
+    });
+
+    occasion.addEventListener("change", () => {
+        const value = occasion.value;
+        if(value === "birthday"){
+            previewTitle.textContent = "Happy Birthday 🎂";
+            previewCard.style.background = "#fff";
+        }
+        if(value === "wedding"){
+            previewTitle.textContent = "Happy Wedding 💍";
+            previewCard.style.background = "#fff7e6";
+        }
+        if(value === "anniversary"){
+            previewTitle.textContent = "Happy Anniversary ❤️";
+            previewCard.style.background = "#fff0f5";
+        }
+        if(value === "eid"){
+            previewTitle.textContent = "Eid Mubarak 🌙";
+            previewCard.style.background = "#ecfff1";
+        }
+        if(value === "friendship"){
+            previewTitle.textContent = "Happy Friendship 🤝";
+            previewCard.style.background = "#eef5ff";
+        }
+    });
+  </script>
+</body>
+</html>

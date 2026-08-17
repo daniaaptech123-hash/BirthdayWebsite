@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Finder - Cardify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style_fixed.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Mood finder custom override classes to integrate cleanly */
+        .mood-hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            padding: 80px 8%;
+            background: radial-gradient(circle at top right, rgba(255,92,168,.2), transparent 30%),
+                        radial-gradient(circle at bottom left, rgba(197,56,133,.2), transparent 35%),
+                        #0d0d0d;
+        }
+
+        .mood-left {
+            flex: 1;
+            color: white;
+        }
+
+        .mood-badge {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.08);
+            margin-bottom: 20px;
+            color: #ff6db5;
+            font-weight: 600;
+        }
+
+        .mood-left h1 {
+            font-size: 55px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .mood-left h1 span {
+            color: #ff6db5;
+        }
+
+        .mood-left p {
+            color: #ddd;
+            font-size: 18px;
+            max-width: 550px;
+        }
+
+        .mood-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .mood-btn {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 30px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            transition: .3s;
+        }
+
+        .mood-btn:hover, .mood-btn.active {
+            transform: translateY(-5px);
+            background: #c53885;
+            color: white;
+            border-color: #c53885;
+            box-shadow: 0 5px 15px rgba(197, 56, 133, 0.4);
+        }
+
+        .mood-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .recommend-card {
+            width: 350px;
+            background: white;
+            color: #333;
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 5px double #c53885;
+            transition: 0.4s ease;
+        }
+
+        #resultIcon {
+            font-size: 70px;
+            margin: 20px 0;
+        }
+
+        .recommend-card h2 {
+            color: #c53885;
+            font-weight: 700;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 35px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            background: linear-gradient(45deg, #c53885, #ff6db5);
+            color: white;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(197, 56, 133, 0.3);
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(197, 56, 133, 0.5);
+            color: white;
+        }
+
+        @media(max-width:991px){
+            .mood-hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 50px;
+            }
+
+            .mood-buttons {
+                justify-content: center;
+            }
+
+            .mood-left h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body style="background:#0d0d0d; overflow-x:hidden;">
+
+    <!-- NAVBAR -->
+    <nav class="custom-navbar">
+        <div class="nav-logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+            💌
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li class="dropdown">
+                <a href="#">Categories ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="birthday.html">Birthday Cards</a></li>
+                    <li><a href="anniversary.html">Anniversary Cards</a></li>
+                    <li><a href="wedding.html">Wedding Cards</a></li>
+                    <li><a href="friendship.html">Friendship Cards</a></li>
+                    <li><a href="eid.html">Eid Cards</a></li>
+                    <li><a href="special.html">Special Cards</a></li>
+                </ul>
+            </li>
+            <li><a href="contactus.html">Contact</a></li>
+        </ul>
+        <div class="nav-btn-container" id="navBtnContainer">
+            <button class="nav-btn" onclick="window.location.href='auth.html'"><i class="fa-solid fa-user"></i> Login</button>
+        </div>
+        <div class="menu-btn" id="menuBtn">
+            ☰
+        </div>
+    </nav>
+
+    <!-- MOOD HERO SECTION -->
+    <section class="mood-hero">
+        <div class="mood-left">
+            <span class="mood-badge">
+                💌 Smart Card Finder
+            </span>
+            <h1>
+                Find The Perfect
+                <span>Card By Mood</span>
+            </h1>
+            <p>
+                Select your current mood, and Cardify will instantly suggest the perfect greeting card category for your emotion.
+            </p>
+
+            <div class="mood-buttons">
+                <button class="mood-btn active" data-mood="happy">😊 Happy / Celebration</button>
+                <button class="mood-btn" data-mood="romantic">❤️ Romantic / Love</button>
+                <button class="mood-btn" data-mood="friendly">🤝 Friendly / Care</button>
+                <button class="mood-btn" data-mood="respect">🙏 Respectful / Blessings</button>
+            </div>
+        </div>
+
+        <div class="mood-right">
+            <div class="recommend-card">
+                <h3 style="color:#666; font-size:16px; font-weight:600; text-transform:uppercase;">Recommended Category</h3>
+                <div id="resultIcon">🎂</div>
+                <h2 id="resultTitle">Birthday Cards</h2>
+                <p id="resultText">Perfect for celebrating happy moments, milestones, and sharing birthday wishes.</p>
+                <a id="resultLink" href="birthday.html" class="explore-btn">Explore Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODERN MATCHING FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 style="color: #c53885;">💌 CARDIFY</h5>
+                    <p>Hum banate hain aapke khwabon ko haqeeqat. Delivery pure Pakistan me majood hai customized pricing aur styles ke sath.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contactus.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="birthday.html">Birthday Cards</a></li>
+                        <li><a href="wedding.html">Wedding Cards</a></li>
+                        <li><a href="eid.html">Eid Cards</a></li>
+                        <li><a href="special.html">Special Cards</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Newsletter</h5>
+                    <p>Subh se pehle deals aur discounts ki updates pane ke liye subscribe karein.</p>
+                    <div class="input-group newsletter-form">
+                        <input type="email" class="form-control" placeholder="Your Email" required>
+                        <button type="button">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2026 Cardify E-Project. All Rights Reserved. Designed with ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        const moodBtns = document.querySelectorAll(".mood-btn");
+        const resultIcon = document.getElementById("resultIcon");
+        const resultTitle = document.getElementById("resultTitle");
+        const resultText = document.getElementById("resultText");
+        const resultLink = document.getElementById("resultLink");
+
+        moodBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                // Toggle active class
+                moodBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                const mood = btn.dataset.mood;
+
+                if (mood === "happy") {
+                    resultIcon.innerHTML = "🎂";
+                    resultTitle.innerHTML = "Birthday Cards";
+                    resultText.innerHTML = "Perfect for celebrating happy moments, milestones, and sharing birthday wishes.";
+                    resultLink.href = "birthday.html";
+                }
+                else if (mood === "romantic") {
+                    resultIcon.innerHTML = "❤️";
+                    resultTitle.innerHTML = "Anniversary Cards";
+                    resultText.innerHTML = "Beautiful cards for your special person, anniversary wishes, or wedding congratulations.";
+                    resultLink.href = "anniversary.html";
+                }
+                else if (mood === "friendly") {
+                    resultIcon.innerHTML = "🤝";
+                    resultTitle.innerHTML = "Friendship Cards";
+                    resultText.innerHTML = "Celebrate strong bonds, express thank-you notes, and share greetings with your best friends.";
+                    resultLink.href = "friendship.html";
+                }
+                else if (mood === "respect") {
+                    resultIcon.innerHTML = "🌙";
+                    resultTitle.innerHTML = "Eid Cards";
+                    resultText.innerHTML = "Share Eid Mubarak blessings, warm spiritual wishes, and family greetings with everyone.";
+                    resultLink.href = "eid.html";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

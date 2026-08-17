@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Cardify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style_fixed.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: #111;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+        }
+
+        .card-shop {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .card-shop h1 {
+            color: #fff;
+            font-size: 55px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .card-shop p {
+            color: #bbb;
+            margin-bottom: 40px;
+        }
+
+        /* Wooden Shelf layout replacement with a clean responsive grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card-item {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 20px;
+            transition: .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 380px;
+        }
+
+        .card-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .card-item h3 {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ff6db5;
+        }
+
+        .card-item p {
+            margin-bottom: 0;
+            font-size: 14px;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .card-item:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(197, 56, 133, 0.35);
+            border-color: rgba(197, 56, 133, 0.4);
+        }
+
+        @media(max-width: 768px) {
+            .card-shop h1 {
+                font-size: 38px;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 15px;
+            }
+            .card-item {
+                height: 320px;
+                padding: 10px;
+            }
+            .card-item img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body style="background:#0d0d0d; overflow-x:hidden;">
+
+    <!-- NAVBAR -->
+    <nav class="custom-navbar">
+        <div class="nav-logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+            💌
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li class="dropdown">
+                <a href="#">Categories ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="birthday.html">Birthday Cards</a></li>
+                    <li><a href="anniversary.html">Anniversary Cards</a></li>
+                    <li><a href="wedding.html">Wedding Cards</a></li>
+                    <li><a href="friendship.html">Friendship Cards</a></li>
+                    <li><a href="eid.html">Eid Cards</a></li>
+                    <li><a href="special.html">Special Cards</a></li>
+                </ul>
+            </li>
+            <li><a href="moodfinder.html">Mood Finder</a></li>
+            <li><a href="contactus.html">Contact</a></li>
+        </ul>
+        <div class="nav-btn-container" id="navBtnContainer">
+            <button class="nav-btn" onclick="window.location.href='auth.html'"><i class="fa-solid fa-user"></i> Login</button>
+        </div>
+        <div class="menu-btn" id="menuBtn">
+            ☰
+        </div>
+    </nav>
+
+    <!-- GALLERY SECTION -->
+    <section class="card-shop">
+        <h1>💌 Cardify Gallery</h1>
+        <p class="text-muted">Browse our collection of premium hand-crafted digital printed cards.</p>
+
+        <!-- Category Filters -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All Occasions</button>
+            <button class="filter-tab" data-filter="birthday">Birthday</button>
+            <button class="filter-tab" data-filter="anniversary">Anniversary</button>
+            <button class="filter-tab" data-filter="wedding">Wedding</button>
+            <button class="filter-tab" data-filter="friendship">Friendship</button>
+            <button class="filter-tab" data-filter="eid">Eid Mubarak</button>
+            <button class="filter-tab" data-filter="special">Special Milestone</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" id="galleryGrid">
+            
+            <!-- Birthday -->
+            <div class="card-item" data-category="birthday">
+                <img src="images/b1.jpg" alt="Birthday Balloons">
+                <h3>Colorful Balloons</h3>
+                <p>RS. 500</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='birthday.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <div class="card-item" data-category="birthday">
+                <img src="images/b1 (2).jpg" alt="Gold Wishes">
+                <h3>Elegant Gold Wishes</h3>
+                <p>RS. 550</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='birthday.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <div class="card-item" data-category="birthday">
+                <img src="images/b6.webp" alt="Birthday Cake">
+                <h3>Classic Cake Card</h3>
+                <p>RS. 500</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='birthday.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <!-- Anniversary -->
+            <div class="card-item" data-category="anniversary">
+                <img src="images/a1.webp" alt="Anniversary Love">
+                <h3>Forever Together</h3>
+                <p>RS. 600</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='anniversary.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <div class="card-item" data-category="anniversary">
+                <img src="images/a4.webp" alt="Golden Hearts">
+                <h3>Golden Love Anniversary</h3>
+                <p>RS. 700</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='anniversary.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <div class="card-item" data-category="anniversary">
+                <img src="images/anni.jpg" alt="Two Hearts">
+                <h3>Two Hearts Floral</h3>
+                <p>RS. 600</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='anniversary.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <!-- Wedding -->
+            <div class="card-item" data-category="wedding">
+                <img src="images/w1.jpg" alt="Wedding Gold">
+                <h3>Royal Gold invitation</h3>
+                <p>RS. 700</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='wedding.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <div class="card-item" data-category="wedding">
+                <img src="images/w4.webp" alt="Gold Crested">
+                <h3>Gold Crested Wedding</h3>
+                <p>RS. 800</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='wedding.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <div class="card-item" data-category="wedding">
+                <img src="images/wed.jpg" alt="Royal Velvet">
+                <h3>Royal Velvet Invitation</h3>
+                <p>RS. 700</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='wedding.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <!-- Friendship -->
+            <div class="card-item" data-category="friendship">
+                <img src="images/fd1.jpg" alt="Best Friends">
+                <h3>BFF Polaroid style</h3>
+                <p>RS. 450</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='friendship.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <div class="card-item" data-category="friendship">
+                <img src="images/fd3.jpg" alt="Friendship Day">
+                <h3>Vibrant Friendship Day</h3>
+                <p>RS. 450</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='friendship.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <div class="card-item" data-category="friendship">
+                <img src="images/fs.jpg" alt="Hands Clasping">
+                <h3>Friendship Hands Clasp</h3>
+                <p>RS. 500</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='friendship.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <!-- Eid -->
+            <div class="card-item" data-category="eid">
+                <img src="images/e1.webp" alt="Eid Green">
+                <h3>Crescent Moon Eid</h3>
+                <p>RS. 450</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='eid.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <div class="card-item" data-category="eid">
+                <img src="images/e3.jpg" alt="Eid Lantern">
+                <h3>Golden Lantern Wishes</h3>
+                <p>RS. 550</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='eid.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <div class="card-item" data-category="eid">
+                <img src="images/eid.webp" alt="Eid Mubarak">
+                <h3>Elegant Eid Mubarak</h3>
+                <p>RS. 450</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='eid.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <!-- Special -->
+            <div class="card-item" data-category="special">
+                <img src="images/sp.jpg" alt="Congratulation Garland">
+                <h3>Special Garland Wishes</h3>
+                <p>RS. 500</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='special.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <div class="card-item" data-category="special">
+                <img src="images/sp2.jpg" alt="Gold Trophy">
+                <h3>Shining Gold Trophy</h3>
+                <p>RS. 600</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='special.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+            <div class="card-item" data-category="special">
+                <img src="images/sp5.webp" alt="Sparkle Card">
+                <h3>Best Wishes Sparkle</h3>
+                <p>RS. 550</p>
+                <div class="card-actions-overlay">
+                    <button class="gallery-buy-btn" onclick="directAddToCart(this)"><i class="fa-solid fa-cart-plus"></i> Buy</button>
+                    <button class="gallery-edit-btn" onclick="window.location.href='special.html'"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LIGHTBOX OVERLAY -->
+    <div id="lightbox">
+        <span id="closeBtn">✕</span>
+        <img id="lightbox-img" src="" alt="Lightbox image">
+    </div>
+
+    <!-- MODERN MATCHING FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 style="color: #c53885;">💌 CARDIFY</h5>
+                    <p>Hum banate hain aapke khwabon ko haqeeqat. Delivery pure Pakistan me majood hai customized pricing aur styles ke sath.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contactus.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="birthday.html">Birthday Cards</a></li>
+                        <li><a href="wedding.html">Wedding Cards</a></li>
+                        <li><a href="eid.html">Eid Cards</a></li>
+                        <li><a href="special.html">Special Cards</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Newsletter</h5>
+                    <p>Subh se pehle deals aur discounts ki updates pane ke liye subscribe karein.</p>
+                    <div class="input-group newsletter-form">
+                        <input type="email" class="form-control" placeholder="Your Email" required>
+                        <button type="button">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2026 Cardify E-Project. All Rights Reserved. Designed with ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        // 1. FILTER FUNCTIONALITY
+        const filterTabs = document.querySelectorAll(".filter-tab");
+        const cardItems = document.querySelectorAll(".card-item");
+
+        filterTabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                // Set active tab class
+                filterTabs.forEach(t => t.classList.remove("active"));
+                tab.classList.add("active");
+
+                const filter = tab.dataset.filter;
+
+                cardItems.forEach(item => {
+                    if (filter === "all" || item.dataset.category === filter) {
+                        item.style.display = "flex";
+                    } else {
+                        item.style.display = "none";
+                    }
+                });
+            });
+        });
+
+        // 2. LIGHTBOX FUNCTIONALITY
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const closeBtn = document.getElementById("closeBtn");
+        const cardImages = document.querySelectorAll(".card-item img");
+
+        cardImages.forEach(img => {
+            img.addEventListener("click", (e) => {
+                // Prevent trigger when clicking action buttons
+                e.stopPropagation();
+                lightbox.style.display = "flex";
+                lightboxImg.src = img.src;
+                lightbox.classList.add("active");
+            });
+        });
+
+        closeBtn.addEventListener("click", () => {
+            lightbox.style.display = "none";
+            lightbox.classList.remove("active");
+        });
+
+        lightbox.addEventListener("click", (e) => {
+            if (e.target === lightbox) {
+                lightbox.style.display = "none";
+                lightbox.classList.remove("active");
+            }
+        });
+    </script>
+</body>
+</html>

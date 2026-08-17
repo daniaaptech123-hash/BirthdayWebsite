@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - Cardify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style_fixed.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="background:#0d0d0d; overflow-x:hidden;">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="custom-navbar">
+        <div class="nav-logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+            💌
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li class="dropdown">
+                <a href="#">Categories ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="birthday.html">Birthday Cards</a></li>
+                    <li><a href="anniversary.html">Anniversary Cards</a></li>
+                    <li><a href="wedding.html">Wedding Cards</a></li>
+                    <li><a href="friendship.html">Friendship Cards</a></li>
+                    <li><a href="eid.html">Eid Cards</a></li>
+                    <li><a href="special.html">Special Cards</a></li>
+                </ul>
+            </li>
+            <li><a href="contactus.html">Contact</a></li>
+        </ul>
+        <div class="nav-btn-container" id="navBtnContainer">
+            <button class="nav-btn" onclick="window.location.href='auth.html'"><i class="fa-solid fa-user"></i> Login</button>
+        </div>
+        <div class="menu-btn" id="menuBtn">
+            ☰
+        </div>
+    </nav>
+
+    <!-- AUTHENTICATION CARD SECTION -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2 id="authTitle">Welcome Back</h2>
+                <p class="text-muted" id="authSubtitle">Sign in to your Cardify account to customize and order digital cards.</p>
+            </div>
+
+            <div class="auth-toggle">
+                <button id="btnSwitchLogin" class="active" onclick="switchMode('login')">Sign In</button>
+                <button id="btnSwitchSignup" onclick="switchMode('signup')">Sign Up</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="auth-form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required autocomplete="username">
+                </div>
+                <div class="auth-form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="auth-submit-btn">Sign In <i class="fa-solid fa-right-to-bracket"></i></button>
+            </form>
+
+            <!-- SIGNUP FORM (Hidden by default) -->
+            <form id="signupForm" onsubmit="handleSignup(event)" style="display:none;">
+                <div class="auth-form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" placeholder="Enter your name" required autocomplete="name">
+                </div>
+                <div class="auth-form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" placeholder="name@example.com" required autocomplete="username">
+                </div>
+                <div class="auth-form-group">
+                    <label for="signupPassword">Create Password</label>
+                    <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" required autocomplete="new-password" minlength="6">
+                </div>
+                <div class="auth-form-group">
+                    <label for="signupConfirmPassword">Confirm Password</label>
+                    <input type="password" id="signupConfirmPassword" placeholder="Confirm your password" required autocomplete="new-password" minlength="6">
+                </div>
+                <button type="submit" class="auth-submit-btn">Create Account <i class="fa-solid fa-user-plus"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODERN MATCHING FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 style="color: #c53885;">💌 CARDIFY</h5>
+                    <p>Hum banate hain aapke khwabon ko haqeeqat. Delivery pure Pakistan me majood hai customized pricing aur styles ke sath.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contactus.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="birthday.html">Birthday Cards</a></li>
+                        <li><a href="wedding.html">Wedding Cards</a></li>
+                        <li><a href="eid.html">Eid Cards</a></li>
+                        <li><a href="special.html">Special Cards</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Newsletter</h5>
+                    <p>Subh se pehle deals aur discounts ki updates pane ke liye subscribe karein.</p>
+                    <div class="input-group newsletter-form">
+                        <input type="email" class="form-control" placeholder="Your Email" required>
+                        <button type="button">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2026 Cardify E-Project. All Rights Reserved. Designed with ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        function switchMode(mode) {
+            const loginForm = document.getElementById("loginForm");
+            const signupForm = document.getElementById("signupForm");
+            const btnSwitchLogin = document.getElementById("btnSwitchLogin");
+            const btnSwitchSignup = document.getElementById("btnSwitchSignup");
+            const authTitle = document.getElementById("authTitle");
+            const authSubtitle = document.getElementById("authSubtitle");
+
+            if (mode === "login") {
+                loginForm.style.display = "block";
+                signupForm.style.display = "none";
+                btnSwitchLogin.classList.add("active");
+                btnSwitchSignup.classList.remove("active");
+                authTitle.innerText = "Welcome Back";
+                authSubtitle.innerText = "Sign in to your Cardify account to customize and order digital cards.";
+            } else {
+                loginForm.style.display = "none";
+                signupForm.style.display = "block";
+                btnSwitchLogin.classList.remove("active");
+                btnSwitchSignup.classList.add("active");
+                authTitle.innerText = "Create Account";
+                authSubtitle.innerText = "Join Cardify today to save customized creations and unlock premium designs.";
+            }
+        }
+
+        // Handle client-side registration
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById("signupName").value.trim();
+            const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+            const password = document.getElementById("signupPassword").value;
+            const confirmPassword = document.getElementById("signupConfirmPassword").value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            // Retrieve existing users
+            let users = JSON.parse(localStorage.getItem("cardifyUsers")) || [];
+            
+            // Check if email already registered
+            if (users.find(u => u.email === email)) {
+                alert("This email address is already registered. Please login!");
+                return;
+            }
+
+            // Register user
+            const newUser = { name, email, password };
+            users.push(newUser);
+            localStorage.setItem("cardifyUsers", JSON.stringify(users));
+
+            // Log user in automatically
+            localStorage.setItem("currentUser", JSON.stringify({ name, email }));
+            alert(`Welcome to Cardify, ${name}! Your account has been created successfully.`);
+            
+            // Redirect home
+            window.location.href = "index.html";
+        }
+
+        // Handle client-side login
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+            const password = document.getElementById("loginPassword").value;
+
+            let users = JSON.parse(localStorage.getItem("cardifyUsers")) || [];
+            
+            // Look up user
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                localStorage.setItem("currentUser", JSON.stringify({ name: user.name, email: user.email }));
+                alert(`Welcome back, ${user.name}!`);
+                window.location.href = "index.html";
+            } else {
+                // Check default admin or mock users if none exist in localStorage
+                if (email === "user@cardify.com" && password === "password") {
+                    localStorage.setItem("currentUser", JSON.stringify({ name: "Demo User", email }));
+                    alert("Logged in using demo credentials!");
+                    window.location.href = "index.html";
+                    return;
+                }
+                alert("Invalid email or password. Please try again or create an account.");
+            }
+        }
+
+        // Initialize with default demo account if no accounts exist
+        if (!localStorage.getItem("cardifyUsers")) {
+            localStorage.setItem("cardifyUsers", JSON.stringify([
+                { name: "Demo User", email: "user@cardify.com", password: "password" }
+            ]));
+        }
+    </script>
+</body>
+</html>

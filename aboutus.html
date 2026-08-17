@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Cardify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style_fixed.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+/*==========================================
+        GENERAL STYLES & BASE
+==========================================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #0b0b0c;
+    color: #ffffff;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/*==========================================
+        SECTION HEADING
+==========================================*/
+.section-heading {
+    width: 90%;
+    margin: 100px auto 50px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    color: #ff4da6;
+    font-size: 45px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.section-heading p {
+    color: #b3b3b3;
+    width: 60%;
+    margin: auto;
+    font-size: 17px;
+    line-height: 32px;
+}
+
+/*==========================================
+        ABOUT HERO SECTION
+==========================================*/
+.about-hero {
+    width: 90%;
+    max-width: 1200px;
+    margin: 80px auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content span {
+    color: #ff4da6;
+    font-weight: 700;
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.hero-content h1 {
+    font-size: 56px;
+    margin-bottom: 25px;
+    color: white;
+    line-height: 1.2;
+}
+
+.hero-content h1 span {
+    color: #ff4da6;
+    position: relative;
+}
+
+.hero-content p {
+    color: #cdcdcd;
+    font-size: 17px;
+    line-height: 30px;
+    margin-bottom: 40px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 20px;
+}
+
+.hero-btns a {
+    padding: 14px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all .4s ease;
+    font-size: 16px;
+}
+
+.btn1 {
+    background: #ff4da6;
+    color: white;
+    border: 2px solid #ff4da6;
+    box-shadow: 0 4px 15px rgba(255, 77, 166, 0.3);
+}
+
+.btn1:hover {
+    background: transparent;
+    color: #ff4da6;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 77, 166, 0.5);
+}
+
+.btn2 {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.btn2:hover {
+    background: white;
+    color: #0b0b0c;
+    border-color: white;
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    flex: 1;
+    text-align: right;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 520px;
+    border-radius: 24px;
+    object-fit: cover;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/*==========================================
+        ABOUT COMPANY & STORY
+==========================================*/
+.about-company, .story {
+    width: 90%;
+    max-width: 1200px;
+    margin: 120px auto;
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.story {
+    flex-direction: row-reverse;
+}
+
+.company-image, .story-image {
+    flex: 1;
+}
+
+.company-image img, .story-image img {
+    width: 100%;
+    border-radius: 24px;
+    border: 2px solid rgba(255, 77, 166, 0.3);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.company-content, .story-content {
+    flex: 1;
+}
+
+.company-content h2, .story-content h2 {
+    color: #ff4da6;
+    font-size: 40px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.company-content p, .story-content p {
+    color: #cccccc;
+    font-size: 16px;
+    line-height: 28px;
+    margin-bottom: 20px;
+}
+
+.company-info {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 30px;
+}
+
+.info h3 {
+    color: #ff4da6;
+    font-size: 36px;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.info span {
+    color: #a0a0a0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/*==========================================
+        CARDS SYSTEM (COMMON STYLES)
+==========================================*/
+.achievement-container, .team-container, .values-container, .why-container, .process-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    gap: 30px;
+}
+
+.card-item {
+    background: #16161a;
+    border: 1px solid rgba(255, 77, 166, 0.2);
+    border-radius: 24px;
+    padding: 40px;
+    transition: all .4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.card-item:hover {
+    transform: translateY(-10px);
+    border-color: #ff4da6;
+    box-shadow: 0 15px 35px rgba(255, 77, 166, 0.15);
+}
+
+/*==========================================
+        ACHIEVEMENTS
+==========================================*/
+.achievement-container {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.achievement-card h1 {
+    color: #ff4da6;
+    font-size: 48px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.achievement-card h3 {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.achievement-card p {
+    color: #a6a6a6;
+    font-size: 15px;
+}
+
+/*==========================================
+            TEAM
+==========================================*/
+.team-container {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.team-card {
+    text-align: center;
+}
+
+.team-card img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 25px;
+    border: 3px solid #ff4da6;
+    padding: 5px;
+    background: transparent;
+}
+
+.team-card h3 {
+    color: white;
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.team-card span {
+    color: #ff4da6;
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.team-card p {
+    color: #a6a6a6;
+    font-size: 15px;
+}
+
+/*==========================================
+MISSION VISION CORE VALUES
+==========================================*/
+.values-container {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.value-card h3 {
+    color: #ff4da6;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.value-card p {
+    color: #b3b3b3;
+    font-size: 15px;
+    line-height: 28px;
+}
+
+.value-card ul {
+    margin-left: 20px;
+}
+
+.value-card ul li {
+    color: #b3b3b3;
+    margin: 12px 0;
+    font-size: 15px;
+}
+
+/*==========================================
+WHY CHOOSE US
+==========================================*/
+.why-container {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.why-card h3 {
+    color: #ff4da6;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.why-card p {
+    color: #a6a6a6;
+    font-size: 15px;
+}
+
+/*==========================================
+PROCESS
+==========================================*/
+.process-container {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.process-card span {
+    font-size: 50px;
+    font-weight: 800;
+    color: rgba(255, 77, 166, 0.3);
+    display: block;
+    margin-bottom: 15px;
+    transition: .4s;
+}
+
+.process-card:hover span {
+    color: #ff4da6;
+}
+
+.process-card h3 {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.process-card p {
+    color: #a6a6a6;
+    font-size: 15px;
+}
+
+/*==========================================
+            CALL TO ACTION
+==========================================*/
+.cta-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 120px auto;
+    padding: 90px 40px;
+    text-align: center;
+    background: linear-gradient(135deg, #ff4da6, #ff70b8);
+    border-radius: 32px;
+    box-shadow: 0 20px 40px rgba(255, 77, 166, 0.25);
+}
+
+.cta-section h2 {
+    font-size: 52px;
+    color: white;
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.cta-section p {
+    font-size: 19px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 16px 45px;
+    background: white;
+    color: #ff4da6;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 17px;
+    transition: all .4s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.cta-btn:hover {
+    background: #111;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/*==========================================
+            RESPONSIVE DESIGN
+==========================================*/
+@media(max-width: 1024px){
+    .about-hero, .about-company, .story {
+        flex-direction: column;
+        text-align: center;
+        gap: 50px;
+    }
+    
+    .story {
+        flex-direction: column;
+    }
+
+    .hero-image, .hero-btns {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .achievement-container, .team-container, .why-container, .process-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .values-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading p {
+        width: 80%;
+    }
+}
+
+@media(max-width: 768px){
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+    .section-heading p {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .achievement-container, .team-container, .why-container, .process-container {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-section {
+        padding: 60px 20px;
+    }
+
+    .cta-section h2 {
+        font-size: 32px;
+    }
+
+    .cta-section p {
+        font-size: 16px;
+    }
+    
+    .company-info {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+}
+    </style>
+</head>
+<body>
+<nav class="custom-navbar">
+    <div class="nav-logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+        💌
+    </div>
+    <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li class="dropdown">
+            <a href="#">Categories ▼</a>
+            <ul class="dropdown-menu">
+                <li><a href="birthday.html">Birthday Cards</a></li>
+                <li><a href="anniversary.html">Anniversary Cards</a></li>
+                <li><a href="wedding.html">Wedding Cards</a></li>
+                <li><a href="friendship.html">Friendship Cards</a></li>
+                <li><a href="eid.html">Eid Cards</a></li>
+                <li><a href="special.html">Special Cards</a></li>
+            </ul>
+        </li>
+        <li><a href="moodfinder.html">Mood Finder</a></li>
+        <li><a href="contactus.html">Contact</a></li>
+    </ul>
+    <div class="nav-btn-container" id="navBtnContainer">
+        <button class="nav-btn" onclick="window.location.href='auth.html'"><i class="fa-solid fa-user"></i> Login</button>
+    </div>
+    <div class="menu-btn" id="menuBtn">
+        ☰
+    </div>
+</nav>
+<section class="about-hero">
+    <div class="hero-content">
+        <span>WELCOME TO CARDIFY</span>
+        <h1>About <span>Cardify</span></h1>
+        <p>
+            Cardify is a modern digital greeting card platform dedicated to
+            helping people celebrate every special moment with beautifully
+            designed cards. Whether it's a birthday, wedding, Eid,
+            anniversary, or any memorable occasion, our platform makes
+            creating and sharing greeting cards simple, elegant, and
+            enjoyable.
+        </p>
+        <div class="hero-btns">
+            <a href="gallery.html" class="btn1">Explore Gallery</a>
+            <a href="contactus.html" class="btn2">Contact Us</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="images/5.webp" alt="About Cardify">
+    </div>
+</section>
+
+<section class="about-company">
+    <div class="company-image">
+        <img src="images/b4.webp" alt="Company Image">
+    </div>
+    <div class="company-content">
+        <h2>About Our Company</h2>
+        <p>
+            Cardify was created with one simple goal — to make digital
+            greeting cards more beautiful, accessible, and meaningful for
+            everyone.
+        </p>
+        <p>
+            We provide a collection of professionally designed greeting
+            cards that users can personalize within seconds. Our platform
+            focuses on creativity, simplicity, and modern design.
+        </p>
+        <p>
+            From birthdays to weddings, Eid, anniversaries, and many more
+            occasional moments, Cardify helps people express emotions through elegant
+            digital cards.
+        </p>
+        <div class="company-info">
+            <div class="info">
+                <h3>2500+</h3>
+                <span>Happy Customers</span>
+            </div>
+            <div class="info">
+                <h3>5000+</h3>
+                <span>Cards Created</span>
+            </div>
+            <div class="info">
+                <h3>100+</h3>
+                <span>Premium Templates</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="story">
+    <div class="story-content">
+        <h2>Our Story</h2>
+        <p>
+            Every great journey begins with an idea.
+            Cardify started with the vision of making greeting cards more
+            creative and accessible in today's digital world.
+        </p>
+        <p>
+            We noticed that finding premium greeting cards online was often
+            difficult and time-consuming.
+            That's why we built Cardify—a platform where anyone can design,
+            personalize, and download elegant greeting cards within minutes.
+        </p>
+        <p>
+            Today, Cardify continues to grow by adding new templates,
+            improving user experience, and bringing fresh ideas that help
+            people celebrate life's most memorable moments.
+        </p>
+    </div>
+    <div class="story-image">
+        <img src="images/6.jpg" alt="Our Story">
+    </div>
+</section>
+
+<section class="achievements">
+    <div class="section-heading">
+        <h2>Our Achievements</h2>
+        <p>Our journey is defined by creativity, customer satisfaction, and continuous innovation in digital greeting cards.</p>
+    </div>
+    <div class="achievement-container">
+        <div class="card-item achievement-card">
+            <h1>2500+</h1>
+            <h3>Happy Customers</h3>
+            <p>Thousands of customers trust Cardify for creating beautiful digital greeting cards.</p>
+        </div>
+        <div class="card-item achievement-card">
+            <h1>5000+</h1>
+            <h3>Cards Created</h3>
+            <p>We have successfully designed and delivered thousands of personalized greeting cards.</p>
+        </div>
+        <div class="card-item achievement-card">
+            <h1>150+</h1>
+            <h3>Premium Templates</h3>
+            <p>Elegant templates for birthdays, weddings, Eid, anniversaries and many more occasions.</p>
+        </div>
+        <div class="card-item achievement-card">
+            <h1>99%</h1>
+            <h3>Customer Satisfaction</h3>
+            <p>Our priority is delivering quality, creativity, and an excellent user experience.</p>
+        </div>
+    </div>
+</section>
+
+<section class="team">
+    <div class="section-heading">
+        <h2>Meet Our Team</h2>
+        <p>Behind Cardify is a passionate team dedicated to creativity, innovation and customer satisfaction.</p>
+    </div>
+    <div class="team-container">
+        <div class="card-item team-card">
+            <img src="images/team1.jpg" alt="Founder">
+            <h3>Ali Khan</h3>
+            <span>Founder & CEO</span>
+            <p>Leads Cardify with the vision of making every celebration more memorable through creative digital greeting cards.</p>
+        </div>
+        <div class="card-item team-card">
+            <img src="images/team2.jpg" alt="Designer">
+            <h3>Ayesha Malik</h3>
+            <span>UI / UX Designer</span>
+            <p>Creates elegant, modern and user-friendly greeting card designs with attention to every detail.</p>
+        </div>
+        <div class="card-item team-card">
+            <img src="images/team3.jpg" alt="Developer">
+            <h3>Ahmed Raza</h3>
+            <span>Frontend Developer</span>
+            <p>Develops fast, responsive and interactive interfaces that provide the best user experience.</p>
+        </div>
+        <div class="card-item team-card">
+            <img src="images/team4.jpg" alt="Support">
+            <h3>Fatima Noor</h3>
+            <span>Customer Support</span>
+            <p>Ensures every customer receives timely assistance and enjoys a smooth experience using Cardify.</p>
+        </div>
+    </div>
+</section>
+
+<section class="company-values">
+    <div class="section-heading">
+        <h2>Our Mission, Vision & Core Values</h2>
+        <p>These principles inspire every design we create and every customer experience we deliver.</p>
+    </div>
+    <div class="values-container">
+        <div class="card-item value-card">
+            <h3>Our Mission</h3>
+            <p>Our mission is to make every celebration memorable by offering beautifully designed digital greeting cards that are easy to personalize, affordable, and instantly shareable. We strive to deliver creativity, quality, and convenience to every customer.</p>
+        </div>
+        <div class="card-item value-card">
+            <h3>Our Vision</h3>
+            <p>We aim to become Pakistan's most trusted digital greeting card platform by continuously introducing innovative templates, improving user experience, and helping people connect through meaningful digital greetings.</p>
+        </div>
+        <div class="card-item value-card">
+            <h3>Core Values</h3>
+            <ul>
+                <li>Innovation in every design.</li>
+                <li>Creativity without limits.</li>
+                <li>Customer satisfaction first.</li>
+                <li>Premium quality experience.</li>
+                <li>Trust and transparency.</li>
+                <li>Continuous improvement.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="why-cardify">
+    <div class="section-heading">
+        <h2>Why Choose Cardify</h2>
+        <p>We combine creativity, technology and simplicity to provide the best greeting card experience.</p>
+    </div>
+    <div class="why-container">
+        <div class="card-item why-card">
+            <h3>Premium Designs</h3>
+            <p>Beautifully crafted greeting card templates designed for every special occasion with a modern and elegant appearance.</p>
+        </div>
+        <div class="card-item why-card">
+            <h3>Easy Customization</h3>
+            <p>Personalize your greeting cards within minutes using our simple and user-friendly customization tools.</p>
+        </div>
+        <div class="card-item why-card">
+            <h3>Fast & Secure</h3>
+            <p>Enjoy a secure platform with fast performance that allows you to create, save and share greeting cards effortlessly.</p>
+        </div>
+        <div class="card-item why-card">
+            <h3>24/7 Support</h3>
+            <p>Our dedicated support team is always available to help you and ensure a smooth experience whenever you need assistance.</p>
+        </div>
+    </div>
+</section>
+
+<section class="process">
+    <div class="section-heading">
+        <h2>Our Process</h2>
+        <p>Creating beautiful greeting cards is simple, quick and enjoyable.</p>
+    </div>
+    <div class="process-container">
+        <div class="card-item process-card">
+            <span>01</span>
+            <h3>Choose a Template</h3>
+            <p>Browse our premium greeting card collection and choose the design that best matches your special occasion.</p>
+        </div>
+        <div class="card-item process-card">
+            <span>02</span>
+            <h3>Customize</h3>
+            <p>Personalize your greeting card by editing names, messages, colors and other design elements within seconds.</p>
+        </div>
+        <div class="card-item process-card">
+            <span>03</span>
+            <h3>Preview</h3>
+            <p>Instantly preview your greeting card before downloading to ensure everything looks perfect.</p>
+        </div>
+        <div class="card-item process-card">
+            <span>04</span>
+            <h3>Download & Share</h3>
+            <p>Download your finished greeting card in high quality and share it with friends and family instantly.</p>
+        </div>
+    </div>
+</section>
+<!-- MODERN MATCHING FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5 style="color: #c53885;">💌 CARDIFY</h5>
+          <p>Hum banate hain aapke khwabon ko haqeeqat. Delivery pure Pakistan me majood hai customized pricing aur styles ke sath.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contactus.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Categories</h5>
+          <ul class="list-unstyled">
+            <li><a href="birthday.html">Birthday Cards</a></li>
+            <li><a href="wedding.html">Wedding Cards</a></li>
+            <li><a href="eid.html">Eid Cards</a></li>
+            <li><a href="special.html">Special Cards</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5>Newsletter</h5>
+          <p>Subh se pehle deals aur discounts ki updates pane ke liye subscribe karein.</p>
+          <div class="input-group newsletter-form">
+            <input type="email" class="form-control" placeholder="Your Email" required>
+            <button type="button">Join</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="mb-0">&copy; 2026 Cardify E-Project. All Rights Reserved. Designed with ❤️</p>
+      </div>
+    </div>
+  </footer>  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

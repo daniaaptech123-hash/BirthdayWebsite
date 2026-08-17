@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Cards - Cardify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style_fixed.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body style="background:#0d0d0d; overflow-x:hidden;">
+
+    <!-- NAVBAR -->
+    <nav class="custom-navbar">
+        <div class="nav-logo" onclick="window.location.href='index.html'" style="cursor:pointer;">
+            💌
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li class="dropdown">
+                <a href="#">Categories ▼</a>
+                <ul class="dropdown-menu">
+                    <li><a href="birthday.html">Birthday Cards</a></li>
+                    <li><a href="anniversary.html">Anniversary Cards</a></li>
+                    <li><a href="wedding.html">Wedding Cards</a></li>
+                    <li><a href="friendship.html">Friendship Cards</a></li>
+                    <li><a href="eid.html">Eid Cards</a></li>
+                    <li><a href="special.html">Special Cards</a></li>
+                </ul>
+            </li>
+            <li><a href="contactus.html">Contact</a></li>
+        </ul>
+        <div class="nav-btn-container" id="navBtnContainer">
+            <button class="nav-btn" onclick="window.location.href='auth.html'"><i class="fa-solid fa-user"></i> Login</button>
+        </div>
+        <div class="menu-btn" id="menuBtn">
+            ☰
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="container text-center my-5 pt-4">
+        <h1 style="color: #ff6db5; font-weight: 700; font-size: 2.8rem;">🌙 Eid Greetings</h1>
+        <p class="text-muted mx-auto" style="max-width: 600px;">Customize a blessed Eid Mubarak greeting card for your family and friends or browse our premium printed cards below.</p>
+    </div>
+
+    <!-- CUSTOMIZER SECTION -->
+    <section class="customizer-section container my-5">
+        <div class="customizer-grid">
+            <!-- Customizer Form Panel -->
+            <div class="customizer-panel">
+                <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Customize Your Card</h3>
+                
+                <div class="mb-3">
+                    <label class="form-label text-muted">Recipient Name / Family</label>
+                    <input type="text" class="form-control bg-dark border-secondary text-white" id="nameInput" placeholder="Ali & Family..." value="Zeeshan & Family">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-muted">Personal Message</label>
+                    <textarea class="form-control bg-dark border-secondary text-white" id="msgInput" rows="3" placeholder="Write your Eid wishes here...">May the blessings of Allah fill your life with happiness, peace, success, and prosperity. Wishing you and your family a very happy and blessed Eid! 🌙✨</textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label text-muted">Select Font</label>
+                        <select class="form-select bg-dark border-secondary text-white" id="fontSelect" onchange="updateCard()">
+                            <option value="'Playfair Display', serif">Playfair (Elegant)</option>
+                            <option value="'Great Vibes', cursive">Great Vibes (Calligraphy)</option>
+                            <option value="'Poppins', sans-serif">Poppins (Modern)</option>
+                            <option value="'Pacifico', cursive">Pacifico (Playful)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label text-muted">Card Theme Style</label>
+                        <select class="form-select bg-dark border-secondary text-white" id="themeSelect" onchange="updateCard()">
+                            <option value="theme-elegant">Elegant Gold Outline</option>
+                            <option value="theme-classic">Classic Double Border</option>
+                            <option value="theme-modern">Modern Pink Frame</option>
+                            <option value="theme-minimalist">Minimalist Shadow</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-muted">Card Background Color</label>
+                    <div class="color-picker-group" id="bgColors">
+                        <div class="color-option active" style="background: #e2f3e7;" data-color="#e2f3e7"></div>
+                        <div class="color-option" style="background: #ffffff;" data-color="#ffffff"></div>
+                        <div class="color-option" style="background: #fff8e7;" data-color="#fff8e7"></div>
+                        <div class="color-option" style="background: #eef5ff;" data-color="#eef5ff"></div>
+                        <div class="color-option" style="background: #fcfcfc;" data-color="#fcfcfc"></div>
+                        <div class="color-option" style="background: #eae6df;" data-color="#eae6df"></div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-muted">Text Color</label>
+                    <div class="color-picker-group" id="textColors">
+                        <div class="color-option active" style="background: #114b30;" data-color="#114b30"></div>
+                        <div class="color-option" style="background: #c53885;" data-color="#c53885"></div>
+                        <div class="color-option" style="background: #0d3b66;" data-color="#0d3b66"></div>
+                        <div class="color-option" style="background: #6b2d5c;" data-color="#6b2d5c"></div>
+                        <div class="color-option" style="background: #000000;" data-color="#000000"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Preview -->
+            <div class="preview-container">
+                <div class="customizer-preview-card theme-elegant" id="cardPreview" style="background: #e2f3e7; color: #114b30; font-family: 'Playfair Display', serif;">
+                    <h2 id="cardTitleDisplay" style="font-weight: 700;">Eid Mubarak 🌙</h2>
+                    <h3 id="cardNameDisplay">Zeeshan & Family</h3>
+                    <p id="cardMsgDisplay">May the blessings of Allah fill your life with happiness, peace, success, and prosperity. Wishing you and your family a very happy and blessed Eid! 🌙✨</p>
+                </div>
+
+                <div class="preview-actions">
+                    <button class="action-btn download-btn" onclick="downloadCard()"><i class="fa-solid fa-download"></i> Download PNG</button>
+                    <button class="action-btn share-btn" onclick="copyShareLink()"><i class="fa-solid fa-share-nodes"></i> Copy Link</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PREMIUM PRE-DESIGNED CARDS -->
+    <div class="container my-5" id="eid-gallery">
+        <h2 class="section-title text-center text-uppercase" style="letter-spacing:1.5px; color:#ff6db5;">Premium Eid Prints</h2>
+        <p class="section-subtitle text-center text-muted">Pick a beautiful hand-crafted printed card with instant shipping</p>
+        
+        <div class="row g-4 mt-2">
+            <div class="col-lg-4 col-md-6">
+                <div class="card" data-title="Green Crescent Eid Mubarak" data-price="450" data-img="images/e1.webp">
+                    <img src="images/e1.webp" class="card-img-top" alt="Eid Card">
+                    <div class="card-body bg-dark text-white">
+                        <h5 class="card-title text-white">Green Crescent Eid Card</h5>
+                        <p class="card-price">RS. 450</p>
+                        <button class="buy-btn" onclick="directAddToCart(this)">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card" data-title="Floral Mosque Greeting" data-price="500" data-img="images/e2.webp">
+                    <img src="images/e2.webp" class="card-img-top" alt="Eid Card">
+                    <div class="card-body bg-dark text-white">
+                        <h5 class="card-title text-white">Floral Mosque Greeting</h5>
+                        <p class="card-price">RS. 500</p>
+                        <button class="buy-btn" onclick="directAddToCart(this)">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card" data-title="Golden Lantern Wishes" data-price="550" data-img="images/e3.jpg">
+                    <img src="images/e3.jpg" class="card-img-top" alt="Eid Card">
+                    <div class="card-body bg-dark text-white">
+                        <h5 class="card-title text-white">Golden Lantern Wishes</h5>
+                        <p class="card-price">RS. 550</p>
+                        <button class="buy-btn" onclick="directAddToCart(this)">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card" data-title="Blue Moon Mubarak" data-price="500" data-img="images/e5.jpg">
+                    <img src="images/e5.jpg" class="card-img-top" alt="Eid Card">
+                    <div class="card-body bg-dark text-white">
+                        <h5 class="card-title text-white">Blue Moon Mubarak</h5>
+                        <p class="card-price">RS. 500</p>
+                        <button class="buy-btn" onclick="directAddToCart(this)">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card" data-title="Royal Mosque Silhouette" data-price="600" data-img="images/e6.jpg">
+                    <img src="images/e6.jpg" class="card-img-top" alt="Eid Card">
+                    <div class="card-body bg-dark text-white">
+                        <h5 class="card-title text-white">Royal Mosque Silhouette</h5>
+                        <p class="card-price">RS. 600</p>
+                        <button class="buy-btn" onclick="directAddToCart(this)">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card" data-title="Elegant Eid Mubarak Card" data-price="450" data-img="images/eid.webp">
+                    <img src="images/eid.webp" class="card-img-top" alt="Eid Card">
+                    <div class="card-body bg-dark text-white">
+                        <h5 class="card-title text-white">Elegant Eid Mubarak Card</h5>
+                        <p class="card-price">RS. 450</p>
+                        <button class="buy-btn" onclick="directAddToCart(this)">ADD TO CART</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODERN MATCHING FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 style="color: #c53885;">💌 CARDIFY</h5>
+                    <p>Hum banate hain aapke khwabon ko haqeeqat. Delivery pure Pakistan me majood hai customized pricing aur styles ke sath.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contactus.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Categories</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="birthday.html">Birthday Cards</a></li>
+                        <li><a href="wedding.html">Wedding Cards</a></li>
+                        <li><a href="eid.html">Eid Cards</a></li>
+                        <li><a href="special.html">Special Cards</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Newsletter</h5>
+                    <p>Subh se pehle deals aur discounts ki updates pane ke liye subscribe karein.</p>
+                    <div class="input-group newsletter-form">
+                        <input type="email" class="form-control" placeholder="Your Email" required>
+                        <button type="button">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2026 Cardify E-Project. All Rights Reserved. Designed with ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        const nameInput = document.getElementById("nameInput");
+        const msgInput = document.getElementById("msgInput");
+        const fontSelect = document.getElementById("fontSelect");
+        const themeSelect = document.getElementById("themeSelect");
+        const cardPreview = document.getElementById("cardPreview");
+        const cardTitleDisplay = document.getElementById("cardTitleDisplay");
+        const cardNameDisplay = document.getElementById("cardNameDisplay");
+        const cardMsgDisplay = document.getElementById("cardMsgDisplay");
+
+        // Initialize Form Events
+        nameInput.addEventListener("input", updateCard);
+        msgInput.addEventListener("input", updateCard);
+
+        // Background Color Selection
+        document.querySelectorAll("#bgColors .color-option").forEach(opt => {
+            opt.addEventListener("click", () => {
+                document.querySelectorAll("#bgColors .color-option").forEach(o => o.classList.remove("active"));
+                opt.classList.add("active");
+                updateCard();
+            });
+        });
+
+        // Text Color Selection
+        document.querySelectorAll("#textColors .color-option").forEach(opt => {
+            opt.addEventListener("click", () => {
+                document.querySelectorAll("#textColors .color-option").forEach(o => o.classList.remove("active"));
+                opt.classList.add("active");
+                updateCard();
+            });
+        });
+
+        function updateCard() {
+            // Text
+            cardNameDisplay.textContent = nameInput.value || "Recipient";
+            cardMsgDisplay.textContent = msgInput.value || "Best wishes!";
+
+            // Font
+            const font = fontSelect.value;
+            cardPreview.style.fontFamily = font;
+
+            // Theme Class
+            const theme = themeSelect.value;
+            cardPreview.className = "customizer-preview-card " + theme;
+
+            // Colors
+            const bgColor = document.querySelector("#bgColors .color-option.active").dataset.color;
+            const textColor = document.querySelector("#textColors .color-option.active").dataset.color;
+            
+            cardPreview.style.background = bgColor;
+            cardPreview.style.color = textColor;
+            
+            // Adjust title color depending on selection
+            if (textColor === "#c53885") {
+                cardTitleDisplay.style.color = "#c53885";
+            } else {
+                cardTitleDisplay.style.color = textColor;
+            }
+        }
+
+        // Draw Card on Canvas and download it
+        function downloadCard() {
+            const canvas = document.createElement("canvas");
+            canvas.width = 720;
+            canvas.height = 920;
+            const ctx = canvas.getContext("2d");
+
+            const bgColor = document.querySelector("#bgColors .color-option.active").dataset.color;
+            const textColor = document.querySelector("#textColors .color-option.active").dataset.color;
+            const theme = themeSelect.value;
+            const fontName = fontSelect.options[fontSelect.selectedIndex].text.split(" ")[0];
+
+            // 1. Draw Background
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(0, 0, 720, 920);
+
+            // 2. Draw Borders based on theme
+            if (theme === "theme-classic") {
+                ctx.strokeStyle = "#c53885";
+                ctx.lineWidth = 6;
+                ctx.strokeRect(30, 30, 660, 860);
+                ctx.strokeRect(40, 40, 640, 840);
+            } else if (theme === "theme-modern") {
+                ctx.strokeStyle = "#ff6db5";
+                ctx.lineWidth = 10;
+                ctx.strokeRect(30, 30, 660, 860);
+            } else if (theme === "theme-elegant") {
+                ctx.strokeStyle = "#d4af37";
+                ctx.lineWidth = 4;
+                ctx.strokeRect(30, 30, 660, 860);
+                ctx.strokeRect(48, 48, 624, 824);
+            }
+
+            // 3. Draw Text
+            ctx.textAlign = "center";
+            ctx.fillStyle = textColor;
+
+            // Font assignments mapping
+            let titleFont = "bold 45px sans-serif";
+            let nameFont = "italic bold 52px serif";
+            let msgFont = "30px sans-serif";
+
+            if (fontName === "Poppins") {
+                titleFont = "bold 45px 'Poppins', sans-serif";
+                nameFont = "bold 55px 'Poppins', sans-serif";
+                msgFont = "28px 'Poppins', sans-serif";
+            } else if (fontName === "Playfair") {
+                titleFont = "bold italic 48px 'Playfair Display', serif";
+                nameFont = "bold italic 58px 'Playfair Display', serif";
+                msgFont = "italic 30px 'Playfair Display', serif";
+            } else if (fontName === "Great") {
+                titleFont = "50px 'Great Vibes', cursive";
+                nameFont = "75px 'Great Vibes', cursive";
+                msgFont = "35px 'Great Vibes', cursive";
+            } else if (fontName === "Pacifico") {
+                titleFont = "42px 'Pacifico', cursive";
+                nameFont = "58px 'Pacifico', cursive";
+                msgFont = "28px 'Pacifico', cursive";
+            }
+
+            // Write Eid Mubarak Title
+            ctx.font = titleFont;
+            ctx.fillStyle = (textColor === "#333333" || textColor === "#000000") ? "#c53885" : textColor;
+            ctx.fillText("Eid Mubarak 🌙", 360, 240);
+
+            // Write Recipient Name
+            ctx.font = nameFont;
+            ctx.fillStyle = textColor;
+            ctx.fillText(nameInput.value || "Recipient", 360, 360);
+
+            // Write Message (wrapped text)
+            ctx.font = msgFont;
+            ctx.fillStyle = "#555555";
+            if(textColor !== "#333333" && textColor !== "#000000") {
+                ctx.fillStyle = textColor;
+            }
+            const words = (msgInput.value || "Best Wishes!").split(" ");
+            let line = "";
+            let y = 480;
+            const maxWidth = 550;
+            const lineHeight = 42;
+
+            for (let n = 0; n < words.length; n++) {
+                let testLine = line + words[n] + " ";
+                let metrics = ctx.measureText(testLine);
+                let testWidth = metrics.width;
+                if (testWidth > maxWidth && n > 0) {
+                    ctx.fillText(line, 360, y);
+                    line = words[n] + " ";
+                    y += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line, 360, y);
+
+            // 4. Download Trigger
+            const link = document.createElement("a");
+            link.download = `Eid_Card_${nameInput.value || 'Cardify'}.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        }
+
+        // Generate Shareable Link using URL Query Parameters
+        function copyShareLink() {
+            const name = encodeURIComponent(nameInput.value);
+            const msg = encodeURIComponent(msgInput.value);
+            const font = encodeURIComponent(fontSelect.value);
+            const theme = encodeURIComponent(themeSelect.value);
+            const bgColor = encodeURIComponent(document.querySelector("#bgColors .color-option.active").dataset.color);
+            const textColor = encodeURIComponent(document.querySelector("#textColors .color-option.active").dataset.color);
+
+            const shareUrl = `${window.location.origin}${window.location.pathname}?name=${name}&msg=${msg}&font=${font}&theme=${theme}&bgColor=${bgColor}&textColor=${textColor}`;
+            
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                alert("Share link copied to clipboard! You can send it directly to your recipient.");
+            }).catch(err => {
+                console.error("Could not copy link: ", err);
+            });
+        }
+
+        // On Load: Check URL parameters
+        window.addEventListener("load", () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has("name")) nameInput.value = params.get("name");
+            if (params.has("msg")) msgInput.value = params.get("msg");
+            if (params.has("font")) fontSelect.value = params.get("font");
+            if (params.has("theme")) themeSelect.value = params.get("theme");
+            
+            if (params.has("bgColor")) {
+                const color = params.get("bgColor");
+                document.querySelectorAll("#bgColors .color-option").forEach(o => {
+                    o.classList.remove("active");
+                    if (o.dataset.color.toLowerCase() === color.toLowerCase()) o.classList.add("active");
+                });
+            }
+            if (params.has("textColor")) {
+                const color = params.get("textColor");
+                document.querySelectorAll("#textColors .color-option").forEach(o => {
+                    o.classList.remove("active");
+                    if (o.dataset.color.toLowerCase() === color.toLowerCase()) o.classList.add("active");
+                });
+            }
+            updateCard();
+        });
+    </script>
+</body>
+</html>
